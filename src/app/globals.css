@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    line-height: 1.7; /* Tamil script needs generous leading */
+    font-size: 1.0625rem;
+  }
+  h1, h2, h3, h4 { @apply font-display; line-height: 1.4; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid #e31e2f; outline-offset: 2px; border-radius: 2px; }
+  ::selection { background: #063b78; color: #fff; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1240px] px-4 sm:px-6; }
+  .link-title { background-image: linear-gradient(currentColor, currentColor); background-size: 0 2px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .25s ease; }
+  .group:hover .link-title, .link-title:hover { background-size: 100% 2px; }
+  .hide-scroll { scrollbar-width: none; }
+  .hide-scroll::-webkit-scrollbar { display: none; }
+}
+
+/* Breaking-news ticker: one continuous loop, pauses on hover/focus. */
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.ticker-track { animation: ticker 48s linear infinite; width: max-content; }
+.ticker:hover .ticker-track, .ticker:focus-within .ticker-track { animation-play-state: paused; }
+
+/* Page-load: masthead mark settles in once. */
+@keyframes settle { from { transform: translateY(-6px) skewX(-6deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.mark { animation: settle .6s cubic-bezier(.2,.8,.2,1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ticker-track { animation: none; }
+  .ticker { overflow-x: auto; }
+  .mark { animation: none; }
+  * { transition-duration: 0.01ms !important; }
+}
+
+/* Article body typography */
+.prose-ta p { margin: 0 0 1.25em; }
+.prose-ta h2 { font-size: 1.5rem; margin: 1.8em 0 .6em; }
+.prose-ta h3 { font-size: 1.25rem; margin: 1.6em 0 .5em; }
+.prose-ta a { color: #0a4d92; text-decoration: underline; text-underline-offset: 3px; }
+.prose-ta ul, .prose-ta ol { margin: 0 0 1.25em 1.4em; list-style: revert; }
+.prose-ta blockquote { border-left: 4px solid #e31e2f; padding-left: 1rem; margin: 1.5em 0; font-family: var(--font-display, serif); color: #063b78; }
+.prose-ta img { max-width: 100%; height: auto; margin: 1.5em 0; }
