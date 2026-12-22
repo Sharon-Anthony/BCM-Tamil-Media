@@ -9,13 +9,21 @@ export const site = {
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || '',
 }
 
+// Client's social page links go here
+export const socials = [
+  { name: 'Facebook', href: '#', color: '#1877f2' },
+  { name: 'Instagram', href: '#', color: '#d62976' },
+  { name: 'YouTube', href: '#', color: '#ff0000' },
+  { name: 'TikTok', href: '#', color: '#000000' },
+]
+
 export const nav = [
-  { href: '/', ta: 'முகப்பு', en: 'Home' },
-  { href: '/news', ta: 'செய்திகள்', en: 'News' },
-  { href: '/videos', ta: 'காணொளிகள்', en: 'Videos' },
-  { href: '/events', ta: 'நிகழ்வுகள்', en: 'Events' },
-  { href: '/real-estate', ta: 'வீடு & வாடகை', en: 'Real estate' },
-  { href: '/classes', ta: 'வகுப்புகள்', en: 'Classes' },
-  { href: '/restaurants', ta: 'உணவகங்கள்', en: 'BC Focus' },
-  { href: '/directory', ta: 'வணிக விவரம்', en: 'Directory' },
+  { href: '/', ta: 'முகப்பு' },
+  { href: '/news?category=canada', ta: 'கனடா செய்திகள்' },
+  { href: '/news?category=immigration', ta: 'குடிவரவு' },
+  { href: '/news?category=jobs', ta: 'வேலைவாய்ப்பு' },
+  { href: '/news?category=business', ta: 'வணிகம்' },
+  { href: '/events', ta: 'சமூக நிகழ்வுகள்' },
+  { href: '/restaurants', ta: 'BC Focus' },
+  { href: '/videos', ta: 'வீடியோக்கள்' },
 ]

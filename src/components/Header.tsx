@@ -1,43 +1,39 @@
-import Link from 'next/link'
-import { fmtToday } from '@/lib/format'
-import { site } from '@/lib/site'
+import Image from 'next/image'
+import { Suspense } from 'react'
+import { Logo, Socials } from './Brand'
 import Nav from './Nav'
 
 export default function Header() {
   return (
     <>
-    <header>
-      <div className="bg-blue-dark text-[13px] text-white/80">
-        <div className="wrap flex items-center justify-between py-1.5">
-          <span>{fmtToday()}</span>
-          <span className="hidden sm:inline">{site.taglineEn}</span>
-        </div>
-      </div>
+      <header className="relative overflow-hidden bg-[#eaf5fe]">
+        <Image src="/header.jpg" alt="" fill priority sizes="100vw" className="object-cover object-right-bottom" />
+        <div className="absolute inset-0 bg-gradient-to-r from-white via-white/70 to-transparent" aria-hidden />
 
-      <div className="bg-blue text-white">
-        <div className="wrap flex items-center justify-between gap-6 py-5 sm:py-7">
-          <Link href="/" className="flex items-center gap-4" aria-label={`${site.nameTa} முகப்பு`}>
-            <span
-              className="mark relative grid h-14 place-items-center bg-red px-4 font-sans text-3xl font-extrabold tracking-tight text-white sm:h-16 sm:px-5 sm:text-4xl"
-              style={{ clipPath: 'polygon(0 0, 100% 0, 100% 62%, 86% 100%, 0 100%)' }}
-            >
-              BCM
-            </span>
-            <span className="flex flex-col leading-tight">
-              <span className="font-display text-2xl font-black sm:text-4xl">தமிழ் மீடியா</span>
-              <span className="mt-1 text-sm text-white/80 sm:text-base">{site.tagline}</span>
-            </span>
-          </Link>
+        <div className="wrap relative flex flex-col items-center gap-4 py-4 lg:flex-row lg:justify-between">
+          <Logo />
 
-          {site.email && (
-            <a href={`mailto:${site.email}`} className="hidden shrink-0 border border-white/40 px-4 py-2 font-semibold transition-colors hover:bg-white hover:text-blue md:block">
-              விளம்பரம் செய்ய
-            </a>
-          )}
+          <div className="text-center text-blue">
+            <p className="font-display text-lg font-extrabold sm:text-2xl">
+              தமிழர்களின் குரல்<br />கனடாவிலிருந்து உலகிற்கு...
+            </p>
+            <p className="mt-2 text-xs font-bold">News • Community • Opportunities • A Stronger Tamil Community</p>
+          </div>
+
+          <div className="flex w-full max-w-xs flex-col items-center gap-3">
+            <Socials />
+            <form action="/search" role="search" className="flex w-full items-center rounded-md border border-line bg-white">
+              <input name="q" type="search" required placeholder="தேடல்..." aria-label="தேடல்" className="min-w-0 flex-1 bg-transparent px-3 py-1.5" />
+              <button type="submit" aria-label="தேடு" className="px-3 text-blue">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden><path d="M11 4a7 7 0 100 14 7 7 0 000-14zm5 12l4 4" /></svg>
+              </button>
+            </form>
+          </div>
         </div>
-      </div>
-    </header>
-      <Nav />
+      </header>
+      <Suspense fallback={<div className="h-12 bg-blue" />}>
+        <Nav />
+      </Suspense>
     </>
   )
 }

@@ -1,37 +1,34 @@
 import Link from 'next/link'
-import { nav, site } from '@/lib/site'
+import { site } from '@/lib/site'
+import { Logo, Socials } from './Brand'
+
+const links = [
+  { href: '/about', ta: 'எங்களை பற்றி' },
+  { href: '/contact', ta: 'தொடர்பு கொள்ள' },
+  { href: '/advertise', ta: 'விளம்பரம்' },
+  { href: '/privacy', ta: 'தனியுரிமை கொள்கை' },
+]
 
 export default function Footer() {
   return (
     <footer className="mt-20 bg-blue-dark text-white">
-      <div className="h-1.5 bg-red" />
-      <div className="wrap grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
-        <div>
-          <p className="font-display text-2xl font-black">{site.nameTa}</p>
-          <p className="mt-2 max-w-sm text-white/75">{site.description}</p>
-          {site.email && (
-            <a href={`mailto:${site.email}`} className="mt-4 inline-block font-semibold underline underline-offset-4">
-              {site.email}
-            </a>
-          )}
-        </div>
-        <nav aria-label="பக்கங்கள்">
-          <p className="mb-3 font-bold">பக்கங்கள்</p>
-          <ul className="grid grid-cols-2 gap-x-6 gap-y-1.5 text-white/80">
-            {nav.map((n) => (
-              <li key={n.href}><Link href={n.href} className="hover:text-white hover:underline">{n.ta}</Link></li>
+<div className="mx-auto flex w-full max-w-[1400px] flex-col items-center gap-4 px-6 py-6 text-center xl:flex-row xl:justify-between xl:text-left">
+        <Logo light />
+
+        <ul className="flex flex-wrap justify-center divide-x divide-white/30 text-[13px] font-semibold">
+          {['தமிழர்களின் வளர்ச்சி', 'சமூக ஒற்றுமை', 'வலுவான எதிர்காலம்'].map((t) => (
+           <li key={t} className="whitespace-nowrap px-2.5">{t}</li>
+          ))}
+        </ul>
+
+        <div className="flex flex-col items-center gap-3 xl:items-end">
+          <Socials />
+         <ul className="flex flex-wrap justify-center divide-x divide-white/30 text-[13px]">
+            {links.map((l) => (
+             <li key={l.href} className="whitespace-nowrap px-2.5 last:pr-0"><Link href={l.href} className="hover:underline">{l.ta}</Link></li>
             ))}
           </ul>
-        </nav>
-        <div>
-          <p className="mb-3 font-bold">சேவைப் பகுதி</p>
-          <p className="text-white/80">வான்கூவர், பர்னபி, சர்ரி, ரிச்மண்ட் மற்றும் பிரிட்டிஷ் கொலம்பியா முழுவதும்.</p>
-        </div>
-      </div>
-      <div className="border-t border-white/15">
-        <div className="wrap flex flex-wrap justify-between gap-2 py-4 text-sm text-white/60">
-          <span>© {new Date().getFullYear()} {site.name}. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.</span>
-          <span>{site.taglineEn}</span>
+          <p className="text-sm text-white/70">© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
         </div>
       </div>
     </footer>
