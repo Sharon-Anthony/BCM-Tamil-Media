@@ -1,10 +1,10 @@
-import type { Metadata } from 'next'
 import { VideoCard } from '@/components/cards'
 import { Empty, PageHead } from '@/components/ui'
 import { getVideos } from '~sanity/lib/data'
+import { pageMeta } from '@/lib/seo'
 
 export const revalidate = 60
-export const metadata: Metadata = { title: 'காணொளிகள்' }
+export const metadata = pageMeta('தமிழ் காணொளிகள்', '/videos')
 
 export default async function VideosPage() {
   const videos = await getVideos(40)

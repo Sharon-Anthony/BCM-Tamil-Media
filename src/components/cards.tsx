@@ -98,7 +98,9 @@ export function EventItem({ event }: { event: CommunityEvent }) {
         <span className="mt-1 text-sm">{month}</span>
       </time>
       <div>
-        <h3 className="text-lg font-bold leading-snug">{event.title}</h3>
+        <h3 className="text-lg font-bold leading-snug">
+          <Link href={`/events/${event._id}`} className="link-title">{event.title}</Link>
+        </h3>
         <p className="mt-0.5 text-mute">
           {weekday}{event.time ? `, ${event.time}` : ''}
         </p>
@@ -129,7 +131,9 @@ export function PropertyCard({ item }: { item: Property | Rental }) {
       </div>
       <div className="p-4">
         {item.price && <p className="font-display text-2xl font-black text-blue">{item.price}</p>}
-        <h3 className="mt-1 font-bold leading-snug">{item.title}</h3>
+        <h3 className="mt-1 font-bold leading-snug">
+          <Link href={`/real-estate/${item._id}`} className="link-title">{item.title}</Link>
+        </h3>
         <p className="mt-2 flex flex-wrap gap-x-4 text-sm text-mute">
           <Spec n={item.beds} label="படுக்கை" />
           <Spec n={item.baths} label="குளியல்" />

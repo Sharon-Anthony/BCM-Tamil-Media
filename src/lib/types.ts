@@ -15,6 +15,8 @@ export type Post = {
   image?: SanityImage
   category?: Category
   body?: any[]
+    author?: string
+  _updatedAt?: string
 }
 
 export type Breaking = { _id: string; text: string }

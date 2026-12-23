@@ -7,6 +7,7 @@ import { timeAgo } from '@/lib/format'
 import {
   getBreaking, getBusinesses, getClasses, getEvents, getPopular, getPosts, getProperties, getRentals, getRestaurants, getVideos,
 } from '~sanity/lib/data'
+export const metadata = { alternates: { canonical: '/' } }
 
 export const revalidate = 60
 

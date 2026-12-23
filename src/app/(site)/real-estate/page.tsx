@@ -1,10 +1,10 @@
-import type { Metadata } from 'next'
 import { PropertyCard } from '@/components/cards'
 import { Empty, PageHead, SectionHead } from '@/components/ui'
 import { getProperties, getRentals } from '~sanity/lib/data'
+import { pageMeta } from '@/lib/seo'
 
 export const revalidate = 60
-export const metadata: Metadata = { title: 'வீடு & வாடகை' }
+export const metadata = pageMeta('BC வீடு விற்பனை & வாடகை', '/real-estate')
 
 export default async function RealEstatePage() {
   const [properties, rentals] = await Promise.all([getProperties(30), getRentals(30)])

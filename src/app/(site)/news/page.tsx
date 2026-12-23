@@ -3,9 +3,15 @@ import Link from 'next/link'
 import { PostRow } from '@/components/cards'
 import { Empty, PageHead } from '@/components/ui'
 import { getCategories, getPosts } from '~sanity/lib/data'
+import { pageMeta } from '@/lib/seo'
+import { nav } from '@/lib/site'
 
 export const revalidate = 60
-export const metadata: Metadata = { title: 'செய்திகள்' }
+export async function generateMetadata({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
+  const { category } = await searchParams
+  const item = nav.find((n) => n.href === `/news?category=${category}`)
+  return item ? pageMeta(item.ta, item.href) : pageMeta('செய்திகள்', '/news')
+}
 
 export default async function NewsPage({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
   const { category = '' } = await searchParams

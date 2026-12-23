@@ -7,7 +7,7 @@ export const q = {
   posts: `*[_type == "post" && defined(slug.current) && ($category == "" || category->slug.current == $category)]
     | order(publishedAt desc)[0...$limit]{ ${postFields} }`,
   popular: `*[_type == "post" && defined(slug.current)] | order(coalesce(views, 0) desc, publishedAt desc)[0...$limit]{ ${postFields} }`,
-  post: `*[_type == "post" && slug.current == $slug][0]{ ${postFields}, body }`,
+post: `*[_type == "post" && slug.current == $slug][0]{ ${postFields}, body, author, _updatedAt }`,
   related: `*[_type == "post" && defined(slug.current) && slug.current != $slug && category->slug.current == $category]
     | order(publishedAt desc)[0...3]{ ${postFields} }`,
   videos: `*[_type == "video"] | order(date desc)[0...$limit]{ _id, title, youtubeUrl, duration, date, image }`,

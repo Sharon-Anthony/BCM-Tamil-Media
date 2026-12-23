@@ -1,10 +1,10 @@
-import type { Metadata } from 'next'
 import { EventItem } from '@/components/cards'
 import { Empty, PageHead } from '@/components/ui'
 import { getEvents } from '~sanity/lib/data'
+import { pageMeta } from '@/lib/seo'
 
 export const revalidate = 60
-export const metadata: Metadata = { title: 'நிகழ்வுகள்' }
+export const metadata = pageMeta('BC தமிழ் நிகழ்வுகள்', '/events')
 
 export default async function EventsPage() {
   const events = await getEvents(50)

@@ -1,11 +1,11 @@
-import type { Metadata } from 'next'
 import { BusinessRow } from '@/components/cards'
 import { Empty, PageHead } from '@/components/ui'
 import type { Business } from '@/lib/types'
 import { getBusinesses } from '~sanity/lib/data'
+import { JsonLd, pageMeta } from '@/lib/seo'
 
 export const revalidate = 60
-export const metadata: Metadata = { title: 'வணிக விவரக்குறிப்பு' }
+export const metadata = pageMeta('BC தமிழ் வணிக விவரக்குறிப்பு', '/directory')
 
 export default async function DirectoryPage() {
   const items = await getBusinesses()
@@ -16,6 +16,15 @@ export default async function DirectoryPage() {
   }
   return (
     <>
+      <JsonLd data={{
+        '@context': 'https://schema.org',
+        '@graph': items.map((b) => ({
+          '@type': 'LocalBusiness',
+          name: b.name,
+          telephone: b.phone,
+          address: b.address,
+        })),
+      }} />
       <PageHead ta="வணிக விவரக்குறிப்பு" en="Business directory" intro="நம்பகமான தமிழ் வணிகங்கள் மற்றும் சேவைகள், வகை வாரியாக." />
       <div className="wrap max-w-4xl py-10">
         {items.length ? (

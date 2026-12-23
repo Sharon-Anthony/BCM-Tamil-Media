@@ -3,7 +3,7 @@ import { PostRow } from '@/components/cards'
 import { Empty, PageHead } from '@/components/ui'
 import { getPosts } from '~sanity/lib/data'
 
-export const metadata: Metadata = { title: 'தேடல்' }
+export const metadata: Metadata = { title: 'தேடல்', robots: { index: false, follow: true } }
 
 export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const { q = '' } = await searchParams

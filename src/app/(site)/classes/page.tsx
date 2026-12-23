@@ -1,10 +1,10 @@
-import type { Metadata } from 'next'
 import { ClassCard } from '@/components/cards'
 import { Empty, PageHead } from '@/components/ui'
 import { getClasses } from '~sanity/lib/data'
+import { pageMeta } from '@/lib/seo'
 
 export const revalidate = 60
-export const metadata: Metadata = { title: 'வகுப்புகள்' }
+export const metadata = pageMeta('BC தமிழ் வகுப்புகள்', '/classes')
 
 export default async function ClassesPage() {
   const items = await getClasses(60)

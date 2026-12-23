@@ -19,7 +19,7 @@ function Leaf({ className }: { className: string }) {
 export function Logo({ light = false }: { light?: boolean }) {
   const main = light ? 'text-white' : 'text-blue'
   return (
-    <Link href="/" className="inline-block shrink-0 leading-none" aria-label={`${site.name} முகப்பு`}>
+    <Link href="/" className={`flex shrink-0 flex-col items-center leading-none ${light ? 'xl:items-start' : 'lg:items-start'}`} aria-label={`${site.name} முகப்பு`}>
       <span className={`flex items-center gap-1 text-6xl font-extrabold tracking-tight ${light ? 'text-white' : 'text-red'}`}>
         BCM <Leaf className="h-11 w-11 text-red" />
       </span>

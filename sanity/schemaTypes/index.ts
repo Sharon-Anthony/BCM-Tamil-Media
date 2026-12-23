@@ -10,6 +10,7 @@ export const schemaTypes = [
   doc('post', 'News article', [
     f('title', 'string', { validation: (r: any) => r.required() }), slug(),
     f('category', 'reference', { to: [{ type: 'category' }] }), img(),
+    f('author', 'string'),
     f('excerpt', 'text', { rows: 3 }), f('body', 'array', { of: [{ type: 'block' }, { type: 'image' }] }),
     f('publishedAt', 'datetime', { initialValue: () => new Date().toISOString() }), f('views', 'number', { initialValue: 0 }),
   ]),

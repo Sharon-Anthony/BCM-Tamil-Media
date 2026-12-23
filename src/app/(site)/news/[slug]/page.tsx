@@ -9,6 +9,8 @@ import { CategoryTag } from '@/components/ui'
 import { fmtDate } from '@/lib/format'
 import { getPost } from '~sanity/lib/data'
 import { imageUrl } from '~sanity/lib/image'
+import { JsonLd, abs } from '@/lib/seo'
+import { site } from '@/lib/site'
 
 export const revalidate = 60
 
@@ -19,10 +21,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const data = await getPost(slug)
   if (!data) return { title: 'செய்தி கிடைக்கவில்லை' }
   const img = imageUrl(data.post.image, 1200)
+  const { title, excerpt: description, publishedAt } = data.post
+  const url = `/news/${slug}`
+  const images = [img || '/opengraph-image']
   return {
-    title: data.post.title,
-    description: data.post.excerpt,
-    openGraph: { title: data.post.title, description: data.post.excerpt, type: 'article', images: img ? [img] : undefined },
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url, siteName: site.name, locale: 'ta_CA', type: 'article', publishedTime: publishedAt, images },
+    twitter: { card: 'summary_large_image', title, description, images },
   }
 }
 
@@ -34,6 +41,28 @@ export default async function ArticlePage({ params }: Props) {
 
   return (
     <>
+      <JsonLd data={{
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'NewsArticle',
+            headline: post.title,
+            description: post.excerpt,
+            datePublished: post.publishedAt,
+            inLanguage: 'ta',
+            image: [abs(imageUrl(post.image, 1200) || '/opengraph-image')],
+            mainEntityOfPage: abs(`/news/${slug}`),
+            author: post.author ? { '@type': 'Person', name: post.author } : { '@type': 'Organization', name: site.name, url: abs('/') },
+            dateModified: post._updatedAt || post.publishedAt,
+            publisher: { '@id': abs('/#org') },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [['முகப்பு', '/'], ['செய்திகள்', '/news'], [post.title, `/news/${slug}`]]
+              .map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(path) })),
+          },
+        ],
+      }} />
       <article className="wrap max-w-[860px] pt-8">
         <nav aria-label="பிரெட்க்ரம்ப்" className="mb-4 text-sm text-mute">
           <Link href="/" className="hover:underline">முகப்பு</Link> / <Link href="/news" className="hover:underline">செய்திகள்</Link>
@@ -42,6 +71,7 @@ export default async function ArticlePage({ params }: Props) {
         <h1 className="mt-2 text-3xl font-black text-blue sm:text-[2.6rem] sm:leading-[1.4]">{post.title}</h1>
         {post.excerpt && <p className="mt-4 text-xl text-mute">{post.excerpt}</p>}
         <p className="mt-4 border-y border-line py-3 text-sm text-mute">
+          {post.author && <span>{post.author} · </span>}
           <time dateTime={post.publishedAt}>{fmtDate(post.publishedAt, { day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit' })}</time>
           {typeof post.views === 'number' && <span> · {post.views.toLocaleString('ta-IN')} வாசிப்புகள்</span>}
         </p>

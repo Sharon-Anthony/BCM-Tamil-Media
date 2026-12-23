@@ -13,8 +13,8 @@ export default {
         line: '#d9e0eb',
       },
       fontFamily: {
-        display: ['"Noto Serif Tamil"', '"Noto Serif"', 'Georgia', 'serif'],
-        sans: ['"Mukta Malar"', '"Noto Sans Tamil"', 'system-ui', 'sans-serif'],
+        display: ['var(--font-display)', 'Georgia', 'serif'],
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
       },
     },
   },
